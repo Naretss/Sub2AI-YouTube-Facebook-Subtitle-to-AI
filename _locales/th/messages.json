@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Sub2AI — คัดลอกซับไตเติล YouTube & Facebook ไป AI"
+  },
+  "extDescription": {
+    "message": "คัดลอกซับไตเติล YouTube และ Facebook พร้อม Prompt สำเร็จรูป ส่งไปวางใน ChatGPT, Gemini หรือ Claude ได้ในคลิกเดียว"
+  },
+  "actionTitle": {
+    "message": "Sub2AI — คัดลอกซับไป AI"
+  }
+}

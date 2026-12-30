@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sub2AI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <path d="M10 9.5a2.5 2.5 0 0 0-3.5 0 2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 0 3.5 0"/>
+            <path d="M17.5 9.5a2.5 2.5 0 0 0-3.5 0 2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 0 3.5 0"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Sub2AI</h1>
+          <p id="brandSub" class="brand-sub">YouTube &amp; Facebook Subtitle</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="platformBadge" class="platform-badge platform-unknown">Detecting</span>
+        <button id="langBtn" class="lang-btn" title="Switch language (EN / TH)" aria-label="Switch language" type="button">EN</button>
+        <button id="refreshBtn" class="icon-btn" title="Refresh subtitles" aria-label="Refresh subtitles" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <path d="M21 3v6h-6"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="source-bar">
+      <div id="videoTitle" class="video-title">Reading page info...</div>
+      <div id="statusMsg" class="status-msg hidden" role="status"></div>
+
+      <div class="controls-row">
+        <div class="select-wrap">
+          <select id="trackSelect" aria-label="Select subtitle language" disabled>
+            <option value="">Searching subtitles...</option>
+          </select>
+          <svg class="select-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </div>
+
+        <label id="timestampWrap" class="switch-control" title="Include [mm:ss] timestamps before each line">
+          <input type="checkbox" id="timestampToggle" />
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span id="timestampLabel" class="switch-label">Timestamps</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span id="promptSectionTitle" class="section-title">AI Prompt</span>
+        <span id="statsBadge" class="stats-badge">0 chars</span>
+      </div>
+      <div id="templateList" class="template-grid"></div>
+      <div id="customPromptBox" class="custom-prompt-box hidden">
+        <textarea
+          id="customPromptInput"
+          rows="2"
+          placeholder="Enter your custom prompt..."
+        ></textarea>
+      </div>
+    </section>
+
+    <section id="chunkSection" class="section hidden">
+      <div class="section-head">
+        <span id="chunkSectionTitle" class="section-title">Long video — Split parts</span>
+        <span id="chunkInfo" class="stats-badge"></span>
+      </div>
+      <div id="chunkList" class="chunk-list"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span id="previewSectionTitle" class="section-title">Subtitle Preview</span>
+        <div class="search-wrap">
+          <svg class="search-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="text"
+            placeholder="Search..."
+            disabled
+          />
+        </div>
+      </div>
+      <div id="previewBox" class="preview-box">
+        <div class="skeleton-wrap">
+          <div class="skeleton-line w-90"></div>
+          <div class="skeleton-line w-75"></div>
+          <div class="skeleton-line w-85"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="actions">
+      <button id="copyBtn" class="btn-primary" type="button" disabled>
+        <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span id="copyBtnLabel">Copy Prompt + Subtitles</span>
+      </button>
+
+      <div class="ai-row">
+        <button class="btn-ai btn-chatgpt" data-ai="chatgpt" type="button" disabled>
+          <span class="ai-dot dot-chatgpt" aria-hidden="true"></span>
+          <span>ChatGPT</span>
+        </button>
+        <button class="btn-ai btn-gemini" data-ai="gemini" type="button" disabled>
+          <span class="ai-dot dot-gemini" aria-hidden="true"></span>
+          <span>Gemini</span>
+        </button>
+        <button class="btn-ai btn-claude" data-ai="claude" type="button" disabled>
+          <span class="ai-dot dot-claude" aria-hidden="true"></span>
+          <span>Claude</span>
+        </button>
+      </div>
+
+      <a
+        class="support-link"
+        id="supportLink"
+        href="https://buymeacoffee.com/ceozeroday/membership"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Support the developer on Buy Me a Coffee"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+          <line x1="6" y1="2" x2="6" y2="4"/>
+          <line x1="10" y1="2" x2="10" y2="4"/>
+          <line x1="14" y1="2" x2="14" y2="4"/>
+        </svg>
+        <span id="supportText">Buy me a coffee</span>
+      </a>
+    </footer>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

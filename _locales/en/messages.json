@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Sub2AI — YouTube & Facebook Subtitle to AI"
+  },
+  "extDescription": {
+    "message": "Copy YouTube & Facebook subtitles with ready-made AI prompts and paste directly into ChatGPT, Gemini, or Claude in one click."
+  },
+  "actionTitle": {
+    "message": "Sub2AI — Copy Subtitles to AI"
+  }
+}
